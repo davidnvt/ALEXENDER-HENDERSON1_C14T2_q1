@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Alexander Henderson | IELTS Academic Reading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-body: #f0f4fa; --text-primary: #1a2c3e; --b1-color: #e6b422; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.05); --radius-xl: 28px; --radius-lg: 20px; --border-light: #e9edf2; --quiz-bg: #ffffff; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #eef2f9 0%, #e2eaf5 100%); height: 100vh; overflow: hidden; font-size: 0.75rem; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 58%; background: rgba(255, 255, 255, 0.96); overflow-y: auto; padding: 1.2rem 1.5rem; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; box-shadow: 10px 0 30px -10px rgba(0, 0, 0, 0.08); border-right: 1px solid rgba(0, 0, 0, 0.05); }
+        .quiz-section { width: 42%; background: #f9fbfd; overflow-y: auto; padding: 1.2rem 1.3rem; border-left: 1px solid rgba(0, 0, 0, 0.05); }
+        .reading-section::-webkit-scrollbar, .quiz-section::-webkit-scrollbar { width: 6px; }
+        .reading-section::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        .reading-section::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.4rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.2rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 4px 12px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 0.8rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0.3rem 0 0.6rem; }
+        .legend { display: flex; justify-content: center; gap: 0.8rem; margin: 0 0 1rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.3rem 0.6rem; border-radius: 60px; z-index: 20; }
+        .dot { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; font-size: 0.65rem; padding: 2px 8px; border-radius: 40px; background: white; }
+        .dot span { width: 8px; height: 8px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 8px; padding: 0 2px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 18px; padding: 10px 14px; width: 280px; max-width: 85vw; font-size: 0.7rem; line-height: 1.4; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 4px; font-size: 0.75rem; }
+        .dynamic-tooltip i { font-size: 0.6rem; color: #bfd7e5; display: inline-block; margin-bottom: 5px; }
+        .dynamic-tooltip .synonym { margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 4px; color: #b9e6c9; font-size: 0.65rem; }
+        p { font-family: 'Merriweather', serif; font-size: 0.78rem; line-height: 1.55; color: #1f2f3c; margin-bottom: 0.8rem; text-align: justify; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 1rem; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05); font-size: 0.65rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 8px 6px; font-size: 0.68rem; font-weight: 600; text-transform: uppercase; }
+        .vocab-table td { padding: 6px 6px; border-bottom: 1px solid #eef2f8; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 2px 6px; border-radius: 20px; font-size: 0.55rem; font-weight: 600; margin-left: 5px; }
+        
+        /* Quiz styles */
+        .quiz-card { background: white; border-radius: 20px; margin-bottom: 18px; padding: 0.8rem 1rem; border: 1px solid #eef2f8; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.02); }
+        .section-title { font-size: 0.9rem; font-weight: 700; margin: 12px 0 6px; padding-bottom: 3px; border-bottom: 2px solid var(--b2-color); color: #1f3e48; }
+        .tfng-table { width: 100%; border-collapse: collapse; font-size: 0.68rem; }
+        .tfng-table td, .tfng-table th { border: 1px solid #e2e9f0; padding: 6px 4px; vertical-align: middle; }
+        .tfng-table th { background: #f1f5f9; font-weight: 600; }
+        .statement-cell { background: #fef9e6; font-weight: 500; text-align: left; }
+        .radio-group { display: flex; gap: 10px; justify-content: center; }
+        .radio-group label { margin-left: 3px; margin-right: 6px; font-weight: 500; cursor: pointer; font-size: 0.7rem; }
+        .radio-group input { margin: 0; transform: scale(0.8); accent-color: #2c9c6e; }
+        .summary-input { display: inline-block; width: 100px; margin: 0 3px; vertical-align: middle; }
+        .summary-input input { width: 100%; padding: 3px 5px; font-size: 0.68rem; border-radius: 30px; border: 1.5px solid #d0dae5; text-align: center; }
+        .btn-submit { background: #2c9c6e; color: white; border: none; padding: 8px 16px; border-radius: 40px; font-weight: 600; font-size: 0.75rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 8px; }
+        .btn-submit:hover { background: #237d56; transform: scale(0.98); }
+        .explanation-box { background: #eef2f9; border-radius: 14px; padding: 8px 12px; font-size: 0.68rem; margin-top: 10px; border-left: 4px solid #2c9c6e; display: none; line-height: 1.45; }
+        .explanation-box.show { display: block; }
+        .word-detail { background: #fff2df; border-radius: 12px; padding: 4px 8px; margin-top: 6px; font-size: 0.62rem; }
+        .score-area { background: linear-gradient(105deg, #1f3e48 0%, #17323b 100%); border-radius: 40px; padding: 5px 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.7rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 4px 12px; cursor: pointer; font-size: 0.65rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); transform: scale(0.96); }
+        .quiz-header-brand { background: #eef2f9; border-radius: 40px; padding: 5px 10px; margin-bottom: 14px; text-align: center; font-size: 0.7rem; font-weight: 500; display: inline-block; width: 100%; }
+        .ielts-instruction { background: #f0f4fa; padding: 8px 12px; border-radius: 14px; font-size: 0.68rem; margin-bottom: 14px; line-height: 1.4; }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: 50%; border-radius: 0; } body { overflow: auto; height: auto; } .dashboard { height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-camera"></i> Alexander Henderson (1831–1913)</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fas fa-graduation-cap"></i> IELTS VĂN THẮNG - Academic Hub</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2</div>
+        </div>
+
+        <!-- READING PASSAGE -->
+        <p><strong>Alexander Henderson</strong> was born in Scotland in 1831 and was the son of a successful <span class="v b2" data-word="merchant" data-level="b2">merchant</span>. His grandfather, also called Alexander, had <span class="v b2" data-word="founded" data-level="b2">founded</span> the family business, and later became the first <span class="v b2" data-word="chairman" data-level="b2">chairman</span> of the National Bank of Scotland. The family had <span class="v b2" data-word="extensive" data-level="b2">extensive</span> <span class="v b2" data-word="landholdings" data-level="b2">landholdings</span> in Scotland. Besides its <span class="v b2" data-word="residence" data-level="b2">residence</span> in Edinburgh, it <span class="v b2" data-word="owned" data-level="b2">owned</span> Press Estate, 650 acres of farmland about 35 miles southeast of the city. The family often stayed at Press Castle, the large <span class="v b2" data-word="mansion" data-level="b2">mansion</span> on the northern edge of the <span class="v b2" data-word="property" data-level="b2">property</span>, and Alexander spent much of his childhood in the area, playing on the beach near Eyemouth or fishing in the <span class="v b2" data-word="streams" data-level="b2">streams</span> nearby.</p>
+        <p>Even after he went to school at Murcheston Academy on the <span class="v b2" data-word="outskirts" data-level="b2">outskirts</span> of Edinburgh, Henderson returned to Press at weekends. In 1849 he began a three-year <span class="v b2" data-word="apprenticeship" data-level="b2">apprenticeship</span> to become an <span class="v b2" data-word="accountant" data-level="b2">accountant</span>. Although he never liked the <span class="v b2" data-word="prospect" data-level="b2">prospect</span> of a business career, he stayed with it to please his family. In October 1855, however, he <span class="v b2" data-word="emigrated" data-level="b2">emigrated</span> to Canada with his wife Agnes Elder Robertson and they <span class="v b2" data-word="settled in" data-level="b2">settled in</span> Montreal.</p>
+        <p>Henderson learned photography in Montreal around the year 1857 and quickly <span class="v b2" data-word="took it up" data-level="b2">took it up</span> as a serious <span class="v b2" data-word="amateur" data-level="b2">amateur</span>. He became a personal friend and <span class="v b2" data-word="colleague" data-level="b2">colleague</span> of the Scottish-Canadian photographer William Notman. The two men made a photographic <span class="v b2" data-word="excursion" data-level="b2">excursion</span> to Niagara Falls in 1860 and they <span class="v b2" data-word="cooperated" data-level="b2">cooperated</span> on experiments with magnesium flares as a source of <span class="v b2" data-word="artificial" data-level="b2">artificial</span> light in 1865. They belonged to the same <span class="v b2" data-word="societies" data-level="b2">societies</span> and were among the <span class="v b2" data-word="founding members" data-level="b2">founding members</span> of the <span class="v b2" data-word="Art Association" data-level="b2">Art Association</span> of Montreal. Henderson acted as chairman of the association's first meeting, which was held in Notman's studio on 11 January 1860.</p>
+        <p>In spite of their friendship, their styles of photography were quite different. While Notman's landscapes were <span class="v c1" data-word="noted for" data-level="c1">noted for</span> their <span class="v c1" data-word="bold realism" data-level="c1">bold realism</span>, Henderson for the first 20 years of his career produced <span class="v b2" data-word="romantic" data-level="b2">romantic</span> images, showing the strong influence of the British landscape tradition. His <span class="v b2" data-word="artistic" data-level="b2">artistic</span> and <span class="v b2" data-word="technical" data-level="b2">technical</span> <span class="v b2" data-word="progress" data-level="b2">progress</span> was rapid and in 1865 he published his first major collection of landscape photographs. The publication had limited <span class="v b2" data-word="circulation" data-level="b2">circulation</span> (only seven copies have ever been found), and was called <em>Canadian Views and Studies</em>. The <span class="v b2" data-word="contents" data-level="b2">contents</span> of each copy <span class="v b2" data-word="vary" data-level="b2">vary</span> significantly and have proved a useful source for <span class="v b2" data-word="evaluating" data-level="b2">evaluating</span> Henderson's early work.</p>
+        <p>In 1866, he gave up his business to open a photographic studio, advertising himself as a <span class="v b2" data-word="portrait" data-level="b2">portrait</span> and landscape photographer. From about 1870 he dropped <span class="v c1" data-word="portraiture" data-level="c1">portraiture</span> to <span class="v b2" data-word="specialize" data-level="b2">specialize</span> in landscape photography and other views. His numerous photographs of city life revealed in street scenes, houses, and markets are alive with human activity, and although his favourite subject was landscape he usually <span class="v b2" data-word="composed" data-level="b2">composed</span> his scenes around such human <span class="v b2" data-word="pursuits" data-level="b2">pursuits</span> as farming the land, cutting ice on a river, or sailing down a woodland stream. There was <span class="v b2" data-word="sufficient" data-level="b2">sufficient</span> demand for these types of scenes and others he took <span class="v b2" data-word="depicting" data-level="b2">depicting</span> the <span class="v b2" data-word="lumber trade" data-level="b2">lumber trade</span>, <span class="v b2" data-word="steamboats" data-level="b2">steamboats</span> and waterfalls to enable him to make a living. There was little competing hobby or <span class="v b2" data-word="amateur" data-level="b2">amateur</span> photography before the late 1880s because of the <span class="v b2" data-word="time-consuming" data-level="b2">time-consuming</span> <span class="v b2" data-word="techniques" data-level="b2">techniques</span> involved and the weight of the equipment. People wanted to buy photographs as <span class="v b1" data-word="souvenirs" data-level="b1">souvenirs</span> of a trip or as gifts, and <span class="v b2" data-word="catering" data-level="b2">catering</span> to this market, Henderson had stock photographs on display at his studio for mounting, framing, or inclusion in albums.</p>
+        <p>Henderson frequently <span class="v b2" data-word="exhibited" data-level="b2">exhibited</span> his photographs in Montreal and abroad, in London, Edinburgh, Dublin, Paris, New York, and Philadelphia. He met with greater success in 1877 and 1878 in New York when he won first prizes in the <span class="v b2" data-word="exhibition" data-level="b2">exhibition</span> held by E and HT Anthony and Company for landscapes using the Lambertype process. In 1878 his work won second prize at the world exhibition in Paris.</p>
+        <p>In the 1870s and 1880s Henderson travelled widely throughout Quebec and Ontario, in Canada, <span class="v b2" data-word="documenting" data-level="b2">documenting</span> the major cities of the two provinces and many of the villages in Quebec. He was especially <span class="v b1" data-word="fond of" data-level="b1">fond of</span> the <span class="v b2" data-word="wilderness" data-level="b2">wilderness</span> and often travelled by <span class="v b1" data-word="canoe" data-level="b1">canoe</span> on the Blanche, du Lievre, and other noted eastern rivers. He went on several occasions to the Maritimes and in 1872 he <span class="v b2" data-word="sailed" data-level="b2">sailed</span> by <span class="v b1" data-word="yacht" data-level="b1">yacht</span> along the lower north shore of the St Lawrence River. That same year, while in the lower St Lawrence River region, he took some photographs of the <span class="v b2" data-word="construction" data-level="b2">construction</span> of the Intercolonial Railway. This <span class="v b2" data-word="undertaking" data-level="b2">undertaking</span> led in 1875 to a <span class="v b2" data-word="commission" data-level="b2">commission</span> from the railway to record the <span class="v b2" data-word="principal structures" data-level="b2">principal structures</span> along the almost-completed line connecting Montreal to Halifax. <span class="v b2" data-word="commissions" data-level="b2">Commissions</span> from other railways followed. In 1876 he photographed bridges on the Quebec, Montreal, Ottawa and Occidental Railway between Montreal and Ottawa. In 1885 he went west along the Canadian Pacific Railway (CPR) as far as Rogers Pass in British Columbia, where he took photographs of the mountains and the <span class="v b2" data-word="progress" data-level="b2">progress</span> of construction.</p>
+        <p>In 1892 Henderson accepted a full-time position with the CPR as manager of a photographic department which he was to set up and <span class="v c1" data-word="administer" data-level="c1">administer</span>. His <span class="v b2" data-word="duties" data-level="b2">duties</span> included spending four months in the field each year. That summer he made his second trip west, photographing extensively along the railway line as far as Victoria. He continued in this <span class="v b2" data-word="post" data-level="b2">post</span> until 1897, when he <span class="v b2" data-word="retired" data-level="b2">retired</span> completely from photography.</p>
+        <p>When Henderson died in 1913, his huge collection of <span class="v b2" data-word="glass negatives" data-level="b2">glass negatives</span> was <span class="v b2" data-word="stored" data-level="b2">stored</span> in the <span class="v b2" data-word="basement" data-level="b2">basement</span> of his house. Today collections of his work are held at the National Archives of Canada, Ottawa, and the McCord Museum of Canadian History, Montreal.</p>
+
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></tr>
+            </thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-trophy"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div class="quiz-header-brand">
+            <i class="fas fa-chalkboard-teacher"></i> <strong>IELTS VĂN THẮNG - Academic Hub</strong> — <a href="https://www.facebook.com/nvtielts/" target="_blank">facebook.com/nvtielts</a>
+        </div>
+        <h1 style="font-size: 1.2rem; margin-bottom: 0.2rem;"><i class="fas fa-question-circle"></i> Reading Comprehension Quiz</h1>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ========= VOCABULARY DATABASE =========
+    const vocabulary = [
+        { w: "merchant", lvl: "b2", en: "a person who buys and sells goods", vn: "Thương gia", syn: "trader, dealer", ipa: "/ˈmɜː.tʃənt/" },
+        { w: "founded", lvl: "b2", en: "established or created", vn: "Thành lập", syn: "established, set up", ipa: "/ˈfaʊn.dɪd/" },
+        { w: "chairman", lvl: "b2", en: "person in charge of a board", vn: "Chủ tịch", syn: "president, chairperson", ipa: "/ˈtʃeə.mən/" },
+        { w: "extensive", lvl: "b2", en: "large in area or amount", vn: "Rộng lớn", syn: "vast, widespread", ipa: "/ɪkˈsten.sɪv/" },
+        { w: "took it up", lvl: "b2", en: "started doing an activity", vn: "Bắt đầu theo đuổi", syn: "began, adopted", ipa: "phrase" },
+        { w: "Art Association", lvl: "b2", en: "organization promoting visual arts", vn: "Hiệp hội nghệ thuật", syn: "arts society", ipa: "phrase" },
+        { w: "landholdings", lvl: "b2", en: "areas of land owned", vn: "Sở hữu đất đai", syn: "estates, properties", ipa: "/ˈlændˌhəʊl.dɪŋz/" },
+        { w: "residence", lvl: "b2", en: "a place where someone lives", vn: "Nơi cư trú", syn: "home, dwelling", ipa: "/ˈrez.ɪ.dəns/" },
+        { w: "owned", lvl: "b2", en: "possessed something", vn: "Sở hữu", syn: "held, possessed", ipa: "/əʊnd/" },
+        { w: "mansion", lvl: "b2", en: "large impressive house", vn: "Biệt thự lớn", syn: "manor, villa", ipa: "/ˈmæn.ʃən/" },
+        { w: "property", lvl: "b2", en: "land and buildings owned", vn: "Bất động sản", syn: "estate, premises", ipa: "/ˈprɒp.ə.ti/" },
+        { w: "streams", lvl: "b1", en: "small narrow rivers", vn: "Suối", syn: "brooks, creeks", ipa: "/striːmz/" },
+        { w: "outskirts", lvl: "b2", en: "outer areas of a city", vn: "Ngoại ô", syn: "suburbs", ipa: "/ˈaʊt.skɜːts/" },
+        { w: "apprenticeship", lvl: "b2", en: "period of training", vn: "Học nghề", syn: "internship", ipa: "/əˈpren.tɪs.ʃɪp/" },
+        { w: "accountant", lvl: "b2", en: "manages finances", vn: "Kế toán", syn: "bookkeeper", ipa: "/əˈkaʊn.tənt/" },
+        { w: "prospect", lvl: "b2", en: "possibility", vn: "Triển vọng", syn: "outlook", ipa: "/ˈprɒs.pekt/" },
+        { w: "emigrated", lvl: "b2", en: "left country to settle elsewhere", vn: "Di cư", syn: "migrated", ipa: "/ˈem.ɪ.ɡreɪ.tɪd/" },
+        { w: "settled in", lvl: "b2", en: "established permanent home", vn: "Định cư", syn: "moved to", ipa: "/ˈset.əld ɪn/" },
+        { w: "amateur", lvl: "b2", en: "non-professional", vn: "Nghiệp dư", syn: "enthusiast", ipa: "/ˈæm.ə.tər/" },
+        { w: "colleague", lvl: "b2", en: "person you work with", vn: "Đồng nghiệp", syn: "coworker", ipa: "/ˈkɒl.iːɡ/" },
+        { w: "excursion", lvl: "b2", en: "short trip", vn: "Chuyến đi", syn: "outing", ipa: "/ɪkˈskɜː.ʃən/" },
+        { w: "cooperated", lvl: "b2", en: "worked together", vn: "Hợp tác", syn: "collaborated", ipa: "/kəʊˈɒp.ər.eɪ.tɪd/" },
+        { w: "artificial", lvl: "b2", en: "man-made", vn: "Nhân tạo", syn: "synthetic", ipa: "/ˌɑː.tɪˈfɪʃ.əl/" },
+        { w: "societies", lvl: "b2", en: "organizations", vn: "Hội", syn: "associations", ipa: "/səˈsaɪ.ə.tiz/" },
+        { w: "founding members", lvl: "b2", en: "original creators", vn: "Thành viên sáng lập", syn: "founders", ipa: "/ˈfaʊn.dɪŋ ˈmem.bəz/" },
+        { w: "noted for", lvl: "c1", en: "famous for", vn: "Nổi tiếng", syn: "renowned for", ipa: "/ˈnəʊ.tɪd fɔːr/" },
+        { w: "bold realism", lvl: "c1", en: "truthful depiction", vn: "Hiện thực táo bạo", syn: "unflinching reality", ipa: "/bəʊld ˈrɪə.lɪ.zəm/" },
+        { w: "romantic", lvl: "b2", en: "idealistic style", vn: "Lãng mạn", syn: "picturesque", ipa: "/rəʊˈmæn.tɪk/" },
+        { w: "artistic", lvl: "b2", en: "relating to art", vn: "Nghệ thuật", syn: "creative", ipa: "/ɑːˈtɪs.tɪk/" },
+        { w: "technical", lvl: "b2", en: "relating to technique", vn: "Kỹ thuật", syn: "practical", ipa: "/ˈtek.nɪ.kəl/" },
+        { w: "progress", lvl: "b2", en: "development", vn: "Tiến bộ", syn: "advancement", ipa: "/ˈprəʊ.ɡres/" },
+        { w: "circulation", lvl: "b2", en: "distribution", vn: "Lưu hành", syn: "dissemination", ipa: "/ˌsɜː.kjəˈleɪ.ʃən/" },
+        { w: "contents", lvl: "b2", en: "things contained", vn: "Nội dung", syn: "components", ipa: "/ˈkɒn.tents/" },
+        { w: "vary", lvl: "b2", en: "differ", vn: "Khác nhau", syn: "fluctuate", ipa: "/ˈveə.ri/" },
+        { w: "evaluating", lvl: "b2", en: "assessing", vn: "Đánh giá", syn: "appraising", ipa: "/ɪˈvæl.ju.eɪ.tɪŋ/" },
+        { w: "portrait", lvl: "b2", en: "photo of a person", vn: "Chân dung", syn: "likeness", ipa: "/ˈpɔː.treɪt/" },
+        { w: "portraiture", lvl: "c1", en: "art of portraits", vn: "Nghệ thuật chân dung", syn: "portrayal", ipa: "/ˈpɔː.trə.tʃər/" },
+        { w: "specialize", lvl: "b2", en: "focus on specific area", vn: "Chuyên môn hóa", syn: "concentrate", ipa: "/ˈspeʃ.əl.aɪz/" },
+        { w: "composed", lvl: "b2", en: "arranged", vn: "Sáng tác", syn: "created", ipa: "/kəmˈpəʊzd/" },
+        { w: "pursuits", lvl: "b2", en: "activities", vn: "Hoạt động", syn: "pastimes", ipa: "/pəˈsjuːts/" },
+        { w: "sufficient", lvl: "b2", en: "enough", vn: "Đủ", syn: "ample", ipa: "/səˈfɪʃ.ənt/" },
+        { w: "depicting", lvl: "b2", en: "showing", vn: "Miêu tả", syn: "portraying", ipa: "/dɪˈpɪk.tɪŋ/" },
+        { w: "lumber trade", lvl: "b2", en: "wood business", vn: "Buôn gỗ", syn: "timber industry", ipa: "phrase" },
+        { w: "steamboats", lvl: "b2", en: "steam-powered boats", vn: "Tàu hơi nước", syn: "steamers", ipa: "/ˈstiːm.bəʊts/" },
+        { w: "souvenirs", lvl: "b1", en: "keepsakes", vn: "Quà lưu niệm", syn: "mementos", ipa: "/ˌsuː.vəˈnɪəz/" },
+        { w: "catering", lvl: "b2", en: "providing what is wanted", vn: "Đáp ứng nhu cầu", syn: "supplying", ipa: "/ˈkeɪ.tər.ɪŋ/" },
+        { w: "time-consuming", lvl: "b2", en: "taking a lot of time", vn: "Tốn thời gian", syn: "lengthy", ipa: "/ˈtaɪm kənˌsjuː.mɪŋ/" },
+        { w: "techniques", lvl: "b2", en: "methods", vn: "Kỹ thuật", syn: "approaches", ipa: "/tekˈniːks/" },
+        { w: "exhibited", lvl: "b2", en: "displayed", vn: "Trưng bày", syn: "showed", ipa: "/ɪɡˈzɪb.ɪ.tɪd/" },
+        { w: "exhibition", lvl: "b2", en: "public display", vn: "Triển lãm", syn: "show", ipa: "/ˌek.sɪˈbɪʃ.ən/" },
+        { w: "documenting", lvl: "b2", en: "recording", vn: "Ghi chép", syn: "chronicling", ipa: "/ˈdɒk.jə.men.tɪŋ/" },
+        { w: "fond of", lvl: "b1", en: "liking", vn: "Thích", syn: "keen on", ipa: "/fɒnd ɒv/" },
+        { w: "wilderness", lvl: "b2", en: "uncultivated land", vn: "Vùng hoang dã", syn: "wilds", ipa: "/ˈwɪl.də.nəs/" },
+        { w: "canoe", lvl: "b1", en: "light narrow boat", vn: "Xuồng", syn: "kayak", ipa: "/kəˈnuː/" },
+        { w: "sailed", lvl: "b2", en: "traveled by boat", vn: "Đi thuyền", syn: "cruised", ipa: "/seɪld/" },
+        { w: "yacht", lvl: "b1", en: "sailing boat", vn: "Du thuyền", syn: "vessel", ipa: "/jɒt/" },
+        { w: "construction", lvl: "b2", en: "building", vn: "Xây dựng", syn: "erection", ipa: "/kənˈstrʌk.ʃən/" },
+        { w: "undertaking", lvl: "b2", en: "project", vn: "Công việc", syn: "enterprise", ipa: "/ˈʌn.də.teɪ.kɪŋ/" },
+        { w: "commission", lvl: "b2", en: "formal assignment", vn: "Ủy thác", syn: "contract", ipa: "/kəˈmɪʃ.ən/" },
+        { w: "principal structures", lvl: "b2", en: "main buildings", vn: "Công trình chính", syn: "key edifices", ipa: "phrase" },
+        { w: "commissions", lvl: "b2", en: "assignments", vn: "Nhiệm vụ", syn: "projects", ipa: "/kəˈmɪʃ.ənz/" },
+        { w: "administer", lvl: "c1", en: "manage", vn: "Quản lý", syn: "oversee", ipa: "/ədˈmɪn.ɪ.stər/" },
+        { w: "duties", lvl: "b2", en: "tasks", vn: "Nhiệm vụ", syn: "responsibilities", ipa: "/ˈdjuː.tiz/" },
+        { w: "post", lvl: "b2", en: "job position", vn: "Vị trí", syn: "role", ipa: "/pəʊst/" },
+        { w: "retired", lvl: "b2", en: "stopped working", vn: "Nghỉ hưu", syn: "withdrew", ipa: "/rɪˈtaɪəd/" },
+        { w: "glass negatives", lvl: "b2", en: "photographic plates", vn: "Kính âm bản", syn: "glass plates", ipa: "/ɡlɑːs ˈneɡ.ə.tɪvz/" },
+        { w: "stored", lvl: "b2", en: "kept", vn: "Cất giữ", syn: "deposited", ipa: "/stɔːd/" },
+        { w: "basement", lvl: "b2", en: "lowest floor", vn: "Tầng hầm", syn: "cellar", ipa: "/ˈbeɪs.mənt/" }
+    ];
+
+    const tbodyElem = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const badge = `<span class="level-badge" style="background:var(--${item.lvl}-color);color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbodyElem.innerHTML += `<tr><td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${badge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    // Tooltip logic
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 ${entry.en}<br>🇻🇳 ${entry.vn}<br><div class="synonym">🔁 ${entry.syn}</div>`;
+        return `<b>🔍 ${wordKey}</b><br>Not in glossary.`;
+    }
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 8, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 8) top = rect.bottom + 8;
+        if (left < 8) left = 8;
+        if (left + tr.width > window.innerWidth - 8) left = window.innerWidth - tr.width - 8;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        return div;
+    }
+    function showTooltip(e) {
+        const word = e.currentTarget.getAttribute('data-word');
+        if (!word) return;
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(getTooltipContent(word), e.currentTarget);
+    }
+    function hideTooltip() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        const word = el.getAttribute('data-word');
+        if(word) el.addEventListener('click', (e) => { e.stopPropagation(); window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(word); u.lang = 'en-GB'; window.speechSynthesis.speak(u); });
+    });
+
+    // ========= QUIZ: TRUE/FALSE/NOT GIVEN + NOTE COMPLETION =========
+    const tfngStatements = [
+        { num: 1, text: "Henderson rarely visited the area around Press Estate when he was younger.", correct: "FALSE" },
+        { num: 2, text: "Henderson pursued a business career because it was what his family wanted.", correct: "TRUE" },
+        { num: 3, text: "Henderson and Notman were surprised by the results of their 1865 experiment.", correct: "NOT GIVEN" },
+        { num: 4, text: "There were many similarities between Henderson's early landscapes and those of Notman.", correct: "FALSE" },
+        { num: 5, text: "The studio that Henderson opened in 1866 was close to his home.", correct: "NOT GIVEN" },
+        { num: 6, text: "Henderson gave up portraiture so that he could focus on taking photographs of scenery.", correct: "TRUE" },
+        { num: 7, text: "When Henderson began work for the Intercolonial Railway, the Montreal to Halifax line had been finished.", correct: "FALSE" },
+        { num: 8, text: "Henderson's last work as a photographer was with the Canadian Pacific Railway.", correct: "TRUE" }
+    ];
+
+    const noteAnswers = { 9: "merchant", 10: "equipment", 11: "gifts", 12: "canoe", 13: "mountains" };
+    let userTFNG = {1:"",2:"",3:"",4:"",5:"",6:"",7:"",8:""};
+    let userNotes = {9:"",10:"",11:"",12:"",13:""};
+    let submitted = false;
+
+    function getTFNGExplanation(qNum, userAns, correctAns) {
+        const explanations = {
+            1: "Henderson spent much of his childhood near Press Estate ('playing on the beach ... fishing') and returned at weekends → visited frequently → FALSE.",
+            2: "Stayed with accounting career 'to please his family' even though he disliked it → TRUE.",
+            3: "Text says they cooperated on experiments, but no mention of being surprised → NOT GIVEN.",
+            4: "Styles different: Notman's bold realism vs Henderson's romantic images → 'many similarities' FALSE.",
+            5: "No information about studio location relative to home → NOT GIVEN.",
+            6: "From about 1870 he dropped portraiture to specialize in landscape → TRUE.",
+            7: "In 1875 the line was 'almost-completed', not finished → FALSE.",
+            8: "He retired in 1897 after working for CPR → TRUE."
+        };
+        return `${explanations[qNum]}<br><strong>Your answer: ${userAns || "(none)"} | Correct: ${correctAns}</strong>`;
+    }
+
+    function evaluateAnswers() {
+        submitted = true;
+        let totalScore = 0;
+        const tfngExpDiv = document.getElementById('tfng-explanations');
+        if(tfngExpDiv) tfngExpDiv.innerHTML = "";
+        tfngStatements.forEach(q => {
+            const userVal = userTFNG[q.num];
+            const isCorrect = (userVal === q.correct);
+            if(isCorrect) totalScore++;
+            const expHtml = `<div class="explanation-box show" style="margin-bottom:10px;"><strong>Q${q.num}: ${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>${getTFNGExplanation(q.num, userVal, q.correct)}</div>`;
+            if(tfngExpDiv) tfngExpDiv.insertAdjacentHTML('beforeend', expHtml);
+        });
+        const notesExpDiv = document.getElementById('notes-explanations');
+        if(notesExpDiv) notesExpDiv.innerHTML = "";
+        for (let i=9; i<=13; i++) {
+            const userWord = userNotes[i] || "";
+            const correctWord = noteAnswers[i];
+            const isCorrect = (userWord === correctWord);
+            if(isCorrect) totalScore++;
+            let passageRef = "";
+            if(i===9) passageRef = "Paragraph 1: 'son of a successful merchant'.";
+            if(i===10) passageRef = "Paragraph 5: 'weight of the equipment' → answer: equipment.";
+            if(i===11) passageRef = "Paragraph 5: 'souvenirs of a trip or as gifts' → answer: gifts.";
+            if(i===12) passageRef = "Paragraph 7: 'travelled by canoe'.";
+            if(i===13) passageRef = "Paragraph 7: 'photographs of the mountains'.";
+            const exp = `<div class="explanation-box show" style="margin-bottom:10px;"><strong>Q${i}: ${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: "${userWord || 'blank'}" | Correct: "${correctWord}"<br>${passageRef}</div>`;
+            if(notesExpDiv) notesExpDiv.insertAdjacentHTML('beforeend', exp);
+        }
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        document.querySelectorAll('input[type="radio"], input[type="text"], .btn-submit').forEach(el => { if(el.id !== 'resetQuizBtn') el.disabled = true; });
+        const sb = document.getElementById('submitBtn'); if(sb) sb.disabled = true;
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        let tfngHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 1-8: TRUE / FALSE / NOT GIVEN</div>
+        <div class="ielts-instruction">
+            Do the following statements agree with the information given in Reading Passage 1?<br>
+            In boxes 1-8 on your answer sheet, write<br>
+            <strong>TRUE</strong> &nbsp;&nbsp;&nbsp;&nbsp; if the statement agrees with the information<br>
+            <strong>FALSE</strong> &nbsp;&nbsp;&nbsp; if the statement contradicts the information<br>
+            <strong>NOT GIVEN</strong> if there is no information on this
+        </div>
+        <table class="tfng-table"><thead><tr><th>Statement</th><th>TRUE</th><th>FALSE</th><th>NOT GIVEN</th></tr></thead><tbody>`;
+        tfngStatements.forEach(q => {
+            const selected = userTFNG[q.num];
+            tfngHtml += `<tr><td class="statement-cell"><strong>${q.num}.</strong> ${q.text}</td>
+            <td style="text-align:center"><input type="radio" name="tfng_${q.num}" value="TRUE" ${selected === "TRUE" ? "checked" : ""} ${submitted ? "disabled" : ""}></td>
+            <td style="text-align:center"><input type="radio" name="tfng_${q.num}" value="FALSE" ${selected === "FALSE" ? "checked" : ""} ${submitted ? "disabled" : ""}></td>
+            <td style="text-align:center"><input type="radio" name="tfng_${q.num}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? "checked" : ""} ${submitted ? "disabled" : ""}></td>
+            </tr>`;
+        });
+        tfngHtml += `</tbody></table><div id="tfng-explanations"></div></div>`;
+        let notesHtml = `<div class="quiz-card"><div class="section-title">📝 Questions 9-13: Complete the notes</div>
+        <div class="ielts-instruction">
+            Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>
+            Write your answers in boxes 9-13 on your answer sheet.
+        </div>
+        <div style="font-size:0.72rem; line-height:1.6;">
+            <p><strong>Alexander Henderson</strong><br><br>
+            <strong>Early life</strong><br>
+            • was born in Scotland in 1831 – father was a <span class="summary-input"><input type="text" id="note-9" placeholder="9" ${submitted ? "disabled" : ""} value="${userNotes[9]}"></span>.<br>
+            • trained as an accountant, emigrated to Canada in 1855.<br><br>
+            <strong>Start of a photographic career</strong><br>
+            • opened up a photographic studio in 1866.<br>
+            • took photos of city life, but preferred landscape photography.<br>
+            • people bought Henderson’s photos because photography took up considerable time and the <span class="summary-input"><input type="text" id="note-10" placeholder="10" ${submitted ? "disabled" : ""} value="${userNotes[10]}"></span> was heavy.<br>
+            • the photographs Henderson sold were <span class="summary-input"><input type="text" id="note-11" placeholder="11" ${submitted ? "disabled" : ""} value="${userNotes[11]}"></span> or souvenirs.<br><br>
+            <strong>Travelling as a professional photographer</strong><br>
+            • travelled widely in Quebec and Ontario in 1870s and 1880s.<br>
+            • took many trips along eastern rivers in a <span class="summary-input"><input type="text" id="note-12" placeholder="12" ${submitted ? "disabled" : ""} value="${userNotes[12]}"></span>.<br>
+            • worked for Canadian railways between 1875 and 1897.<br>
+            • worked for CPR in 1885 and photographed the <span class="summary-input"><input type="text" id="note-13" placeholder="13" ${submitted ? "disabled" : ""} value="${userNotes[13]}"></span> and the railway at Rogers Pass.
+            </p>
+        </div>
+        <div id="notes-explanations"></div></div>`;
+        container.innerHTML = tfngHtml + notesHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? "disabled" : ""}>✅ Check Answers & Explanations</button>`;
+        if (!submitted) {
+            tfngStatements.forEach(q => {
+                const radios = document.querySelectorAll(`input[name="tfng_${q.num}"]`);
+                radios.forEach(radio => radio.addEventListener('change', (e) => { if(e.target.checked) userTFNG[q.num] = e.target.value; }));
+            });
+            for (let i=9; i<=13; i++) {
+                const inp = document.getElementById(`note-${i}`);
+                if(inp) inp.addEventListener('input', (e) => { userNotes[i] = e.target.value.trim().toLowerCase(); });
+            }
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateAnswers);
+        } else evaluateAnswers();
+    }
+    function resetAll() { submitted = false; userTFNG = {1:"",2:"",3:"",4:"",5:"",6:"",7:"",8:""}; userNotes = {9:"",10:"",11:"",12:"",13:""}; renderQuiz(); document.getElementById('scoreDisplay').innerText = "0 / 13"; }
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
